@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Tailscale Exit Node Monitor every 3 minutes
+After=network-online.target tailscaled.service
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=3min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

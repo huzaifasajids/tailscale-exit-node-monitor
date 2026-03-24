@@ -1,0 +1,10 @@
+[Unit]
+Description=Tailscale Exit Node Monitor: Routes traffic through Tailscale exit node if alive, otherwise switch to normal internet.
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tailscale-exit-node-monitor.sh
+# Optional: run as root (needed for tailscale set)
+User=root
